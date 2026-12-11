@@ -1,0 +1,6 @@
+{
+  "name": "BJMP Regional Chaplaincy Section",
+  "description": "Official institutional portal of the BJMP National Capital Region Chaplaincy Section for weekly After Activity Reports, Single Carpeta compliance, Memorandum Circulars (2005–2026), and pastoral advisories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

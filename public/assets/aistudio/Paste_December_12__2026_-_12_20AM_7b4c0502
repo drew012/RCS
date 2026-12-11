@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BJMP Regional Chaplaincy Section (BJMPRCS)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="index-vortex.css">
+
+    <style>
+        /* =========================================================
+           1. WHITE BODY BACKGROUND + HEADER VORTEX RETURN
+           ========================================================= */
+        :root {
+            --bg-void: #050a18;
+            --bg-deep: #0b162c;
+            --accent-blue: #38bdf8;
+            --accent-royal: #0284c7;
+            --accent-gold: #fbbf24;
+            --accent-amber: #d97706;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #ffffff !important;
+            color: #0f294a;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Fixed Full-Screen Canvas for Hero Centerpiece & Top-Left Header Logo Orbit */
+        #rcs-snake-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 105;
+        }
+
+        /* =========================================================
+           2. 3-STAGE CHOREOGRAPHY HERO TRACK (1ST LAYER)
+           ========================================================= */
+        .choreo-scroll-track {
+            position: relative;
+            height: 360vh;
+            background: radial-gradient(circle at 50% 42%, #0f2347 0%, #070d1f 58%, #03060f 100%);
+            z-index: 1;
+        }
+
+        .choreo-sticky-viewport {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .choreo-top-banner {
+            position: absolute;
+            top: 5.2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            text-align: center;
+            width: min(92%, 780px);
+            pointer-events: none;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .choreo-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.3rem 0.95rem;
+            border-radius: 9999px;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: #fbbf24;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            backdrop-filter: blur(8px);
+        }
+
+        .choreo-main-title {
+            margin: 0.45rem 0 0.25rem;
+            font-size: clamp(1.5rem, 3vw, 2.45rem);
+            font-weight: 900;
+            letter-spacing: 0.03em;
+            color: #ffffff;
+            text-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
+        }
+
+        .choreo-stage-caption {
+            margin: 0 auto;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            max-width: 620px;
+            line-height: 1.45;
+        }
+
+        /* Centerpiece Morphing Emblem (bjmp.png -> rcs.png) */
+        .centerpiece-emblem-stage {
+            position: relative;
+            z-index: 4;
+            width: clamp(190px, 24vw, 275px);
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+
+        .centerpiece-logo {
+            position: absolute;
+            width: 84%;
+            height: 84%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 32px rgba(56, 189, 248, 0.42)) drop-shadow(0 18px 28px rgba(0, 0, 0, 0.65));
+            user-select: none;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+
+        #logo-bjmp {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 2;
+        }
+
+        #logo-rcs {
+            opacity: 0;
+            transform: scale(0.76);
+            z-index: 3;
+        }
+
+        .intro-timer-pill {
+            position: absolute;
+            bottom: 4.1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 7;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.45rem 1.1rem;
+            border-radius: 9999px;
+            background: rgba(15, 23, 42, 0.86);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #e0f2fe;
+            font-size: 0.8rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .intro-timer-pill.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, 12px);
+        }
+
+        /* Orbiting Floating Glass Nodes (Stage 2 & Stage 3) */
+        .orbit-nodes-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .orbit-node-card {
+            position: absolute;
+            width: 245px;
+            padding: 1rem 1.15rem;
+            border-radius: 1.15rem;
+            background: rgba(12, 22, 44, 0.82);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #f8fafc;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0.75);
+            transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.25s ease,
+                        box-shadow 0.25s ease;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .orbit-node-card.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .orbit-node-card:hover,
+        .orbit-node-card.is-open {
+            border-color: #fbbf24;
+            box-shadow: 0 22px 46px rgba(2, 132, 199, 0.35), 0 0 22px rgba(251, 191, 36, 0.25);
+            transform: translate(-50%, -52%) scale(1.04);
+        }
+
+        .node-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #38bdf8;
+        }
+
+        .node-badge.gold {
+            color: #fbbf24;
+        }
+
+        .node-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .node-desc {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* Stage 2 Node Positions */
+        #s2-node-aar { left: 21%; top: 42%; }
+        #s2-node-kit { left: 79%; top: 42%; }
+        #s2-node-cmd { left: 24%; top: 74%; }
+
+        /* Stage 3 Node Positions */
+        #s3-node-rep { left: 21%; top: 38%; }
+        #s3-node-mc  { left: 79%; top: 38%; }
+        #s3-node-rec { left: 23%; top: 74%; }
+        #s3-node-con { left: 77%; top: 74%; }
+
+        /* In-Place Floating Table Drawers */
+        .inline-cmd-table-box {
+            position: absolute;
+            left: 74%;
+            top: 72%;
+            width: min(460px, 44vw);
+            padding: 1rem 1.15rem;
+            border-radius: 1.15rem;
+            background: rgba(9, 17, 36, 0.94);
+            border: 1px solid rgba(251, 191, 36, 0.55);
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.75), 0 0 24px rgba(56, 189, 248, 0.24);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            color: #f8fafc;
+            z-index: 8;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0.85);
+            transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .inline-rep-table-box {
+            left: 24%;
+            top: 56%;
+            width: min(470px, 44vw);
+            border-color: rgba(56, 189, 248, 0.65);
+        }
+
+        .inline-mc-table-box {
+            left: 76%;
+            top: 56%;
+            width: min(480px, 45vw);
+            border-color: rgba(251, 191, 36, 0.65);
+        }
+
+        .inline-rec-table-box {
+            left: 50%;
+            top: 74%;
+            width: min(520px, 50vw);
+            border-color: rgba(52, 211, 153, 0.65);
+        }
+
+        .inline-cmd-table-box.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .inline-cmd-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-bottom: 0.55rem;
+            margin-bottom: 0.55rem;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+        }
+
+        .inline-cmd-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e2e8f0;
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .inline-cmd-close:hover {
+            background: #ef4444;
+            border-color: #ef4444;
+            color: #ffffff;
+        }
+
+        .inline-glass-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.77rem;
+        }
+
+        .inline-glass-table th {
+            text-align: left;
+            color: #94a3b8;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.67rem;
+            padding: 0.35rem 0.45rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .inline-glass-table td {
+            padding: 0.5rem 0.45rem;
+            color: #e2e8f0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            vertical-align: middle;
+        }
+
+        .inline-glass-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .inline-glass-table tr:hover td {
+            background: rgba(56, 189, 248, 0.08);
+        }
+
+        .inline-table-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.28rem 0.65rem;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #0284c7, #1d4ed8);
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .inline-table-btn:hover {
+            filter: brightness(1.12);
+        }
+
+        /* Right-side Stage Progress Rail */
+        .choreo-progress-rail {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .choreo-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .choreo-dot.active {
+            height: 28px;
+            background: #38bdf8;
+            box-shadow: 0 0 12px #38bdf8;
+        }
+
+        /* Bottom Status Bar */
+        .vortex-bottom-bar {
+            z-index: 4;
+            background: rgba(5, 10, 24, 0.82);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(56, 189, 248, 0.18);
+        }
+
+        /* =========================================================
+           3. CLEAN EDITORIAL SOCIAL FEED (UNBOXED & NATURAL SCROLL)
+           ========================================================= */
+        .fb-editorial-section {
+            position: relative;
+            z-index: 2;
+            padding: 4.5rem 0 3.75rem;
+            background:
+                radial-gradient(circle at 12% 10%, rgba(2, 132, 199, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 88% 85%, rgba(217, 119, 6, 0.05) 0%, transparent 45%),
+                #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .fb-editorial-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1.25rem;
+            margin-bottom: 2.25rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .fb-masonry-stream {
+            column-count: 2;
+            column-gap: 2rem;
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        .fb-stream-embed {
+            break-inside: avoid;
+            margin-bottom: 2rem;
+            border-radius: 1rem;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 14px 34px -8px rgba(15, 41, 74, 0.11), 0 4px 12px -2px rgba(15, 41, 74, 0.05);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+            display: flex;
+            justify-content: center;
+        }
+
+        .fb-stream-embed:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 44px -10px rgba(2, 132, 199, 0.18), 0 8px 18px -4px rgba(15, 41, 74, 0.08);
+        }
+
+        .fb-stream-embed iframe {
+            display: block;
+            max-width: 100%;
+        }
+
+        @media (max-width: 1080px) {
+            .fb-masonry-stream {
+                column-count: 1;
+                max-width: 520px;
+            }
+        }
+
+        /* Always-Visible Memorandum Circulars Table */
+        .mc-partial-table-box {
+            margin-top: 1.5rem;
+            background: #ffffff;
+            border-radius: 1.25rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 18px 40px rgba(15, 41, 74, 0.08);
+            padding: 1.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .mc-partial-table-box.highlighted {
+            border-color: #0284c7;
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15), 0 20px 45px rgba(15, 41, 74, 0.14);
+        }
+
+        /* Responsive Mobile & Tablet Adjustments */
+        @media (max-width: 900px) {
+            .choreo-top-banner {
+                top: 4.6rem;
+            }
+            .centerpiece-emblem-stage {
+                width: 155px;
+                margin-top: -5rem;
+            }
+            .orbit-node-card {
+                width: 44%;
+                padding: 0.75rem 0.85rem;
+            }
+            .node-desc {
+                display: none;
+            }
+            #s2-node-aar { left: 26%; top: 62%; }
+            #s2-node-kit { left: 74%; top: 62%; }
+            #s2-node-cmd { left: 50%; top: 79%; width: 72%; }
+
+            .inline-cmd-table-box,
+            .inline-rep-table-box,
+            .inline-mc-table-box,
+            .inline-rec-table-box {
+                left: 50%;
+                top: 66%;
+                width: 92vw;
+            }
+
+            #s3-node-rep { left: 26%; top: 62%; }
+            #s3-node-mc  { left: 74%; top: 62%; }
+            #s3-node-rec { left: 26%; top: 79%; }
+            #s3-node-con { left: 74%; top: 79%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas for Hero Centerpiece & Top-Left Header Logo Orbit -->
+    <canvas id="rcs-snake-canvas"></canvas>
+
+    <!-- Frosted Daylight Header (Vortex returns to this top-left logo when scrolling down) -->
+    <header class="vortex-header">
+        <div class="vortex-nav-inner">
+            <a href="#home" class="vortex-brand" id="header-brand-link">
+                <img src="rcs.png" alt="BJMPRCS Logo" id="header-brand-img" onerror="this.src='bjmp.png'">
+                <span class="vortex-brand-text">BJMP RCS</span>
+            </a>
+
+            <nav class="vortex-desktop-links">
+                <a href="#home" class="vortex-link">Home</a>
+                <a href="#fb-announcements" class="vortex-link">Announcements</a>
+                <a href="Report.html" onclick="return requireAuth(event, 'Report.html')" class="vortex-link">After Activity Report</a>
+                <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')" class="vortex-link">Compliance Kit</a>
+                <a href="#memorandum-circular" onclick="openMcPartialTable(event)" class="vortex-link">Memorandum Circular</a>
+                <a href="#personnel-records" id="nav-personnel-records" class="vortex-link" style="display: none; color: #059669; font-weight: 700;">Personnel Records</a>
+                <a href="#contact" class="vortex-link">Contact</a>
+            </nav>
+
+            <div class="vortex-desktop-links" id="desktop-auth-area">
+                <a href="login.html" class="btn-primary-gradient">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login / Register
+                </a>
+            </div>
+
+            <button id="menu-btn" class="mobile-menu-btn" aria-label="Open Navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu">
+            <a href="#home">Home</a>
+            <a href="#fb-announcements">Announcements</a>
+            <a href="Report.html" onclick="return requireAuth(event, 'Report.html')">After Activity Report</a>
+            <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')">Compliance Kit</a>
+            <a href="#memorandum-circular" onclick="openMcPartialTable(event)">Memorandum Circular</a>
+            <a href="#personnel-records" id="mobile-personnel-records" style="display: none; color: #059669;">Personnel Records</a>
+            <a href="#contact">Contact</a>
+            <div style="margin-top: 1rem;" id="mobile-auth-area">
+                <a href="login.html" class="btn-primary-gradient" style="width: 100%; justify-content: center;">Login / Register</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================
+         1ST LAYER: 3-STAGE SCROLL CHOREOGRAPHY HERO
+         ===================================================== -->
+    <section id="home" class="choreo-scroll-track">
+        <div class="choreo-sticky-viewport">
+            <!-- Top Title & Stage Subtitle -->
+            <div class="choreo-top-banner">
+                <span class="choreo-kicker">
+                    <i class="fa-solid fa-shield-halved"></i> Bureau of Jail Management and Penology • NCR
+                </span>
+                <h1 class="choreo-main-title">REGIONAL CHAPLAINCY SECTION</h1>
+                <p class="choreo-stage-caption" id="choreo-stage-caption">
+                    Initializing Regional Command Seal... Watch the energy serpent orbit the BJMP Emblem.
+                </p>
+            </div>
+
+            <!-- Centerpiece Morphing Emblem (bjmp.png -> rcs.png) -->
+            <div class="centerpiece-emblem-stage" id="emblem-hub">
+                <img src="bjmp.png" alt="BJMP Official Seal" class="centerpiece-logo" id="logo-bjmp">
+                <img src="rcs.png" alt="BJMP Regional Chaplaincy Section Logo" class="centerpiece-logo" id="logo-rcs" onerror="this.src='bjmp.png'">
+            </div>
+
+            <!-- 5-Second Intro Orbit Timer Pill -->
+            <div class="intro-timer-pill" id="intro-timer-pill">
+                <i class="fa-solid fa-circle-notch fa-spin" style="color: #38bdf8;"></i>
+                <span id="intro-timer-text">Orbiting BJMP Seal (5s)...</span>
+                <button type="button" onclick="skipIntroDelay()" style="background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.45); color: #ffffff; border-radius: 9999px; padding: 0.18rem 0.65rem; font-size: 0.72rem; cursor: pointer;">
+                    Explore Now ↓
+                </button>
+            </div>
+
+            <!-- Orbiting Floating Action Nodes -->
+            <div class="orbit-nodes-layer">
+                <!-- STAGE 2 NODES (Around bjmp.png) -->
+                <a href="Report.html" onclick="return requireAuth(event, 'Report.html')" class="orbit-node-card" id="s2-node-aar">
+                    <span class="node-badge"><i class="fa-solid fa-file-pen"></i> Weekly Directive</span>
+                    <h3 class="node-title">Submit Weekly AAR</h3>
+                    <p class="node-desc">Encode Values Focus conducted during Flag Ceremony or Opportunity Time across 34 NCR units.</p>
+                </a>
+
+                <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')" class="orbit-node-card" id="s2-node-kit">
+                    <span class="node-badge gold"><i class="fa-solid fa-folder-open"></i> Compliance Hub</span>
+                    <h3 class="node-title">Open Compliance Kit</h3>
+                    <p class="node-desc">Submit Weekly Single Carpeta PDL compliance counts and upload warden-signed copies.</p>
+                </a>
+
+                <button type="button" onclick="toggleInlineDrawer('cmd', event)" class="orbit-node-card" id="s2-node-cmd">
+                    <span class="node-badge"><i class="fa-solid fa-layer-group"></i> Regional Operations</span>
+                    <h3 class="node-title">Chaplaincy Command Modules</h3>
+                    <p class="node-desc">Click to display the command modules table right beside this seal.</p>
+                </button>
+
+                <!-- IN-PLACE FLOATING TABLE BOX BESIDE CHAPLAINCY COMMAND MODULES -->
+                <div class="inline-cmd-table-box" id="cmd-inline-table-box" aria-live="polite">
+                    <div class="inline-cmd-header">
+                        <span class="node-badge gold" style="margin: 0;"><i class="fa-solid fa-table-list"></i> Command Modules Registry</span>
+                        <button type="button" class="inline-cmd-close" onclick="closeAllInlineDrawers()" title="Close Table" aria-label="Close Table">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <table class="inline-glass-table">
+                        <thead>
+                            <tr>
+                                <th>Module</th>
+                                <th>Directive</th>
+                                <th style="text-align: right;">Portal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: 700; color: #ffffff;">After Activity Report</td>
+                                <td>Weekly Values Focus (34 Units)</td>
+                                <td style="text-align: right;">
+                                    <a href="Report.html" onclick="return requireAuth(event, 'Report.html')" class="inline-table-btn">
+                                        Open <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 700; color: #ffffff;">RCS Compliance Kit</td>
+                                <td>Single Carpeta &amp; Signed Uploads</td>
+                                <td style="text-align: right;">
+                                    <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')" class="inline-table-btn">
+                                        Open <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 700; color: #ffffff;">Memorandum Circulars</td>
+                                <td>2005 – 2026 Policy Repository</td>
+                                <td style="text-align: right;">
+                                    <a href="memorandum-circular.html" class="inline-table-btn">
+                                        Browse <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- STAGE 3 NODES (Around rcs.png after morph & second snake orbit) -->
+                <button type="button" onclick="toggleInlineDrawer('rep', event)" class="orbit-node-card" id="s3-node-rep">
+                    <span class="node-badge"><i class="fa-solid fa-file-lines"></i> Unit Submissions</span>
+                    <h3 class="node-title">Submitted Reports</h3>
+                    <p class="node-desc">Click to display live AAR report records right beside this seal.</p>
+                </button>
+
+                <!-- IN-PLACE FLOATING TABLE BOX FOR SUBMITTED REPORTS -->
+                <div class="inline-cmd-table-box inline-rep-table-box" id="rep-inline-table-box" aria-live="polite">
+                    <div class="inline-cmd-header">
+                        <span class="node-badge" style="margin: 0;"><i class="fa-solid fa-table"></i> Recent Submitted Reports</span>
+                        <button type="button" class="inline-cmd-close" onclick="closeAllInlineDrawers()" title="Close Table" aria-label="Close Table">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div style="max-height: 205px; overflow-y: auto;">
+                        <table class="inline-glass-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Jail Unit</th>
+                                    <th>Values Focus</th>
+                                    <th style="text-align: right;">File</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inline-rep-table-body">
+                                <tr>
+                                    <td colspan="4" style="text-align: center; color: #94a3b8; padding: 0.75rem;">Loading recent reports...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px solid rgba(56, 189, 248, 0.2); display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                        <a href="Report.html" onclick="return requireAuth(event, 'Report.html')" class="inline-table-btn">
+                            <i class="fa-solid fa-plus"></i> Submit AAR
+                        </a>
+                        <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')" class="inline-table-btn" style="background: linear-gradient(135deg, #059669, #047857);">
+                            <i class="fa-solid fa-folder-plus"></i> Compliance Kit
+                        </a>
+                    </div>
+                </div>
+
+                <!-- STAGE 3 NODE: MEMORANDUM CIRCULAR -->
+                <button type="button" onclick="toggleInlineDrawer('mc', event)" class="orbit-node-card" id="s3-node-mc">
+                    <span class="node-badge gold"><i class="fa-solid fa-scale-balanced"></i> 2005 – 2026 Policy</span>
+                    <h3 class="node-title">Memorandum Circular</h3>
+                    <p class="node-desc">Click to display Memorandum Circular records right beside this seal.</p>
+                </button>
+
+                <!-- IN-PLACE FLOATING TABLE BOX FOR MEMORANDUM CIRCULAR -->
+                <div class="inline-cmd-table-box inline-mc-table-box" id="mc-inline-table-box" aria-live="polite">
+                    <div class="inline-cmd-header">
+                        <span class="node-badge gold" style="margin: 0;"><i class="fa-solid fa-scale-balanced"></i> Memorandum Circulars Registry</span>
+                        <button type="button" class="inline-cmd-close" onclick="closeAllInlineDrawers()" title="Close Table" aria-label="Close Table">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div style="margin-bottom: 0.55rem;">
+                        <input type="text" id="inline-mc-search" placeholder="Filter circular no., subject, or year..." style="width: 100%; box-sizing: border-box; padding: 0.4rem 0.75rem; border-radius: 9999px; border: 1px solid rgba(251, 191, 36, 0.4); background: rgba(15, 23, 42, 0.85); color: #ffffff; font-size: 0.75rem;">
+                    </div>
+                    <div style="max-height: 200px; overflow-y: auto;">
+                        <table class="inline-glass-table">
+                            <thead>
+                                <tr>
+                                    <th>Doc No.</th>
+                                    <th>Year</th>
+                                    <th>Subject</th>
+                                    <th style="text-align: right;">Policy</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inline-mc-table-body">
+                                <tr>
+                                    <td colspan="4" style="text-align: center; color: #94a3b8; padding: 0.75rem;">Loading Memorandum Circulars...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px solid rgba(251, 191, 36, 0.2); display: flex; justify-content: flex-end;">
+                        <a href="memorandum-circular.html" class="inline-table-btn" style="background: linear-gradient(135deg, #d97706, #b45309);">
+                            Full Circular Archive <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- STAGE 3 NODE: PERSONNEL RECORDS -->
+                <button type="button" onclick="toggleInlineDrawer('rec', event)" class="orbit-node-card" id="s3-node-rec">
+                    <span class="node-badge"><i class="fa-solid fa-users-gear"></i> Regional Registry</span>
+                    <h3 class="node-title">Personnel Records</h3>
+                    <p class="node-desc">Click to view personnel AAR &amp; Single Carpeta records right here.</p>
+                </button>
+
+                <!-- IN-PLACE FLOATING TABLE BOX FOR PERSONNEL RECORDS -->
+                <div class="inline-cmd-table-box inline-rec-table-box" id="rec-inline-table-box" aria-live="polite">
+                    <div class="inline-cmd-header">
+                        <span class="node-badge" style="color: #34d399; margin: 0;"><i class="fa-solid fa-users-viewfinder"></i> Personnel Records (<span id="inline-rec-user-label">Guest</span>)</span>
+                        <button type="button" class="inline-cmd-close" onclick="closeAllInlineDrawers()" title="Close Table" aria-label="Close Table">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div id="inline-rec-content" style="max-height: 215px; overflow-y: auto;">
+                        <table class="inline-glass-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Jail Unit</th>
+                                    <th>Personnel / Category</th>
+                                    <th style="text-align: right;">Status / File</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inline-rec-table-body">
+                                <tr>
+                                    <td colspan="4" style="text-align: center; color: #94a3b8; padding: 0.85rem;">
+                                        Please sign in to view Personnel AAR &amp; Single Carpeta records.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="inline-rec-footer" style="margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px solid rgba(52, 211, 153, 0.22); display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                        <a href="login.html?redirect=index.html" id="inline-rec-action-btn" class="inline-table-btn" style="background: linear-gradient(135deg, #059669, #047857);">
+                            <i class="fa-solid fa-right-to-bracket"></i> Login to View Records
+                        </a>
+                    </div>
+                </div>
+
+                <!-- STAGE 3 NODE: CONTACT -->
+                <a href="#contact" class="orbit-node-card" id="s3-node-con">
+                    <span class="node-badge gold"><i class="fa-solid fa-headset"></i> Regional Helpdesk</span>
+                    <h3 class="node-title">Contact</h3>
+                    <p class="node-desc">Coordinate directly with the BJMP NCR Regional Chaplaincy Office.</p>
+                </a>
+            </div>
+
+            <!-- Right Progress Dots -->
+            <div class="choreo-progress-rail">
+                <div class="choreo-dot active" id="dot-0" title="Stage 1: BJMP Seal"></div>
+                <div class="choreo-dot" id="dot-1" title="Stage 2: Command Options"></div>
+                <div class="choreo-dot" id="dot-2" title="Stage 3: RCS Seal & Records"></div>
+            </div>
+
+            <!-- Bottom Status Bar -->
+            <div class="vortex-bottom-bar">
+                <span id="hero-live-clock" style="font-variant-numeric: tabular-nums; color: #e2e8f0;">Loading PST...</span>
+                <span class="scroll-cue" id="scroll-cue-text" style="color: #38bdf8;"><i class="fa-solid fa-angles-down"></i> Scroll down to reveal Command Options</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         2ND LAYER: CLEAN EDITORIAL FB ANNOUNCEMENTS STREAM
+         (Natural vertical scroll, unboxed embeds, full post heights)
+         ===================================================== -->
+    <section id="fb-announcements" class="fb-editorial-section" aria-label="Chaplaincy Service Announcements">
+        <div class="section-container">
+            <div class="fb-editorial-header">
+                <div>
+                    <span class="card-tag" style="background: #e0f2fe; color: #0369a1;">
+                        <i class="fa-brands fa-facebook"></i> BJMP Chaplaincy Service
+                    </span>
+                    <h2 class="section-title" style="margin-top: 0.35rem;">Featured Advisories &amp; Updates</h2>
+                    <p class="section-subtitle">Official pastoral announcements, spiritual formations, and regional updates.</p>
+                </div>
+                <a href="https://www.facebook.com/bjmpchaplaincyservice" target="_blank" rel="noopener noreferrer" class="btn-secondary-light">
+                    Visit Official Page <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+
+            <div class="fb-masonry-stream">
+                <div class="fb-stream-embed">
+                    <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FBJMPCARCHAPLAINCY%2Fposts%2Fpfbid02YeBG6KB8M2vj3oR6bGmyHxeuz1fsmYXkHxdFgUvBWKtUGUxvz15SxxVyrB8ftPDyl&show_text=true&width=500" width="500" height="736" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                </div>
+
+                <div class="fb-stream-embed">
+                    <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fbjmpchaplaincyservice%2Fposts%2Fpfbid036EBG5JVbawqjtufRqcMLfUThJfmKjHb35XSC62tqmJJXETZY4rrj2MYHJXBMhTuhl&show_text=true&width=500" width="500" height="250" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                </div>
+
+                <div class="fb-stream-embed">
+                    <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fbjmpchaplaincyservice%2Fposts%2Fpfbid02gGok2xknsKjppR63ocLJNmVCs96E8DthD5FZirs6i1pKvinnykdrszJHZypJRAsdl&show_text=true&width=500" width="500" height="250" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                </div>
+
+                <div class="fb-stream-embed">
+                    <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fbjmpchaplaincyservice%2Fposts%2Fpfbid02AV6wVzVHuDhDZPW1QgEYnheCLgEQMRVR93qGWiXvF9eyWrgkqDvFHQDeW1S8HcmEl&show_text=true&width=500" width="500" height="574" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                </div>
+
+                <div class="fb-stream-embed">
+                    <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fbjmpchaplaincyservice%2Fposts%2Fpfbid034SeTBB1FVTs6TYnNpFXFH334ZaryaMxCTJKq1rM2DY7ddyTBsgK2jVUojGjYsCbcl&show_text=true&width=500" width="500" height="574" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERSONNEL RECORDS SECTION (Displays ALL Users' Data for Admin; Own Data for Regular Users) -->
+    <section id="personnel-records" class="editorial-section" style="display: none; position: relative; z-index: 2;">
+        <div class="section-container">
+            <div class="section-header" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem;">
+                <div>
+                    <span class="card-tag" id="personnel-db-tag" style="background: #dcfce7; color: #047857;"><i class="fa-solid fa-users-gear"></i> Personnel Database</span>
+                    <h2 class="section-title" id="personnel-section-heading">Personnel Records (<span id="personal-username-label"></span>)</h2>
+                    <p class="section-subtitle" id="personnel-section-subtitle">Database view of AAR and Single Carpeta submissions.</p>
+                </div>
+                <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                    <input type="text" id="personal-search-input" class="form-input" placeholder="Filter personnel records..." style="width: 240px; border-radius: 9999px; padding: 0.55rem 1rem; background: #ffffff;">
+                    <button type="button" onclick="exportPersonalAarCsv()" class="btn-secondary-light">
+                        <i class="fa-solid fa-file-csv" style="color: #059669;"></i> Export CSV
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <h3 class="card-title" style="color: #0284c7; margin-bottom: 1rem;">Personnel After Activity Reports (AAR)</h3>
+                <div class="table-wrap" style="margin-bottom: 2rem;">
+                    <table class="editorial-table">
+                        <thead>
+                            <tr>
+                                <th>Date Conducted</th>
+                                <th>Jail Unit</th>
+                                <th>Rank &amp; Full Name</th>
+                                <th>Values Focus</th>
+                                <th>Subject / Submitted By</th>
+                                <th>Attachment</th>
+                            </tr>
+                        </thead>
+                        <tbody id="personal-aar-body">
+                            <tr><td colspan="6" style="text-align: center; padding: 1.5rem;">Loading AAR records...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 class="card-title" style="color: #059669; margin-bottom: 1rem;">Personnel Single Carpeta Submissions</h3>
+                <div class="table-wrap">
+                    <table class="editorial-table">
+                        <thead>
+                            <tr>
+                                <th>Date Submitted</th>
+                                <th>Jail Unit</th>
+                                <th>Weekly Covered</th>
+                                <th>Population</th>
+                                <th>Encoded This Week</th>
+                                <th>Remaining PDL</th>
+                            </tr>
+                        </thead>
+                        <tbody id="personal-sc-body">
+                            <tr><td colspan="6" style="text-align: center; padding: 1.5rem;">Loading Single Carpeta records...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE PORTALS & MANDATES -->
+    <section id="portals" class="editorial-section blue-tint" style="position: relative; z-index: 2;">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="card-tag">Regional Operations</span>
+                <h2 class="section-title">Chaplaincy Command Modules</h2>
+                <p class="section-subtitle">Dedicated to spiritual transformation, ethical leadership, and holistic welfare across all 34 NCR facilities.</p>
+            </div>
+
+            <div class="cards-3-grid">
+                <div class="editorial-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+                    <div>
+                        <span class="card-tag">Weekly Directive</span>
+                        <h3 class="card-title">After Activity Report (AAR)</h3>
+                        <p class="card-desc">Select from 34 NCR jail units and submit weekly Values Focus reports with mandatory rank formatting and signed attachments.</p>
+                    </div>
+                    <div>
+                        <a href="Report.html" onclick="return requireAuth(event, 'Report.html')" class="btn-primary-gradient">
+                            Open AAR Portal <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="editorial-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+                    <div>
+                        <span class="card-tag" style="background: #dcfce7; color: #047857;">Compliance Hub</span>
+                        <h3 class="card-title">RCS Compliance Kit</h3>
+                        <p class="card-desc">Encode weekly Single Carpeta PDL compliance data or upload warden-signed PDF/image copies across periodic schedules.</p>
+                    </div>
+                    <div>
+                        <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')" class="btn-primary-gradient">
+                            Open Compliance Kit <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="editorial-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+                    <div>
+                        <span class="card-tag" style="background: #fef3c7; color: #b45309;">2005 – 2026 Archive</span>
+                        <h3 class="card-title">Memorandum Circulars</h3>
+                        <p class="card-desc">Filter official BJMP policy issuances by year, search document numbers or subjects, and preview PDF files inline.</p>
+                    </div>
+                    <div>
+                        <a href="memorandum-circular.html" class="btn-primary-gradient">
+                            Browse Full Archive <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMORANDUM CIRCULARS ALWAYS-VISIBLE TABLE -->
+    <section id="memorandum-circular" class="editorial-section" style="position: relative; z-index: 2;">
+        <div class="section-container">
+            <div class="section-header" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem;">
+                <div>
+                    <span class="card-tag" style="background: #fef3c7; color: #b45309;">Live Policy Repository</span>
+                    <h2 class="section-title">Memorandum Circulars Registry</h2>
+                    <p class="section-subtitle">Official BJMP directives synced directly from the regional repository.</p>
+                </div>
+                <a href="memorandum-circular.html" class="btn-secondary-light">Browse Full Archive →</a>
+            </div>
+
+            <div id="mc-partial-table-container" class="mc-partial-table-box">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <div>
+                        <span class="card-tag" style="background: #e0f2fe; color: #0369a1; margin-bottom: 0.25rem;">Policy Issuances</span>
+                        <h3 class="card-title" style="margin: 0; color: #0f294a;">Recent Memorandum Circulars</h3>
+                    </div>
+                    <input type="text" id="mc-partial-search" class="form-input" placeholder="Filter circular or year..." style="width: 240px; border-radius: 9999px; padding: 0.45rem 1rem;">
+                </div>
+
+                <div class="table-wrap">
+                    <table class="editorial-table">
+                        <thead>
+                            <tr>
+                                <th>Document No.</th>
+                                <th>Date Issued</th>
+                                <th>Year</th>
+                                <th>Subject / Policy Title</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mc-partial-table-body">
+                            <tr><td colspan="5" style="text-align: center; padding: 1.5rem; color: #64748b;">Loading Memorandum Circular records...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="editorial-section blue-tint" style="position: relative; z-index: 2;">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="card-tag">Regional Helpdesk</span>
+                <h2 class="section-title">Get in Touch</h2>
+                <p class="section-subtitle">Reach out to the Regional Chaplaincy Section for inquiries, report verification, or pastoral coordination.</p>
+            </div>
+
+            <div class="contact-grid">
+                <aside class="contact-navy-box">
+                    <div>
+                        <span class="card-tag" style="background: rgba(251,191,36,0.18); color: #fbbf24;">BJMP • NCR</span>
+                        <h3 style="font-size: 1.25rem; font-weight: 800; margin: 0.25rem 0 0;">Chaplaincy Office</h3>
+                    </div>
+                    <div class="contact-row">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>BJMP National Capital Region Office, Camp Bagong Diwa, Bicutan, Taguig City</span>
+                    </div>
+                    <div class="contact-row">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span>aniwernm12347@gmail.com</span>
+                    </div>
+                    <div class="contact-row">
+                        <i class="fa-regular fa-clock"></i>
+                        <span>Monday – Friday, 8:00 AM – 5:00 PM (PST)</span>
+                    </div>
+                </aside>
+
+                <div class="editorial-card">
+                    <form id="rcs-contact-form">
+                        <div class="form-group">
+                            <label class="form-label" for="contact-name">Full Name / Rank &amp; Unit Designation</label>
+                            <input type="text" id="contact-name" class="form-input" placeholder="e.g., JO1 DELA CRUZ, JUAN A. (Taguig City Jail)" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-email">Email Address</label>
+                            <input type="email" id="contact-email" class="form-input" placeholder="name@bjmp.gov.ph" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-message">Message / Inquiry</label>
+                            <textarea id="contact-message" class="form-textarea" placeholder="Type your message or report inquiry here..." required></textarea>
+                        </div>
+
+                        <div id="contact-status-msg" style="display: none; margin-bottom: 1rem; padding: 0.85rem 1rem; border-radius: 0.75rem; font-size: 0.875rem; font-weight: 600;"></div>
+
+                        <button type="submit" id="contact-submit-btn" class="btn-primary-gradient" style="width: 100%; justify-content: center; padding: 0.9rem;">
+                            <i class="fa-solid fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="editorial-footer" style="position: relative; z-index: 2;">
+        <div class="footer-inner">
+            <p>&copy; 2026 BJMP Regional Chaplaincy Section. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#home">Back to Top</a>
+                <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')">Compliance Kit</a>
+                <a href="#memorandum-circular" onclick="openMcPartialTable(event)">Memorandum Circulars</a>
+                <a href="Report.html" onclick="return requireAuth(event, 'Report.html')">AAR Portal</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* =========================================================
+           1. 3-STAGE SNAKE ORBIT + HEADER LOGO VORTEX RETURN
+           ========================================================= */
+        const canvas = document.getElementById('rcs-snake-canvas');
+        const ctx = canvas.getContext('2d');
+        const scrollTrack = document.getElementById('home');
+        const emblemHub = document.getElementById('emblem-hub');
+        const headerBrandImg = document.getElementById('header-brand-img');
+        const logoBjmp = document.getElementById('logo-bjmp');
+        const logoRcs = document.getElementById('logo-rcs');
+        const stageCaption = document.getElementById('choreo-stage-caption');
+        const introTimerPill = document.getElementById('intro-timer-pill');
+        const introTimerText = document.getElementById('intro-timer-text');
+        const scrollCueText = document.getElementById('scroll-cue-text');
+
+        // Unified controller for in-place floating tables (cmd, rep, mc, rec)
+        const drawers = {
+            cmd: { btn: document.getElementById('s2-node-cmd'), box: document.getElementById('cmd-inline-table-box') },
+            rep: { btn: document.getElementById('s3-node-rep'), box: document.getElementById('rep-inline-table-box') },
+            mc:  { btn: document.getElementById('s3-node-mc'),  box: document.getElementById('mc-inline-table-box') },
+            rec: { btn: document.getElementById('s3-node-rec'), box: document.getElementById('rec-inline-table-box') }
+        };
+        let activeDrawerKey = null;
+
+        function toggleInlineDrawer(key, event) {
+            if (event) event.preventDefault();
+            const willOpen = activeDrawerKey !== key;
+            closeAllInlineDrawers();
+            if (willOpen && drawers[key]) {
+                activeDrawerKey = key;
+                drawers[key].box.classList.add('visible');
+                drawers[key].btn.classList.add('is-open');
+            }
+        }
+
+        function closeAllInlineDrawers() {
+            activeDrawerKey = null;
+            Object.values(drawers).forEach(d => {
+                if (d.box) d.box.classList.remove('visible');
+                if (d.btn) d.btn.classList.remove('is-open');
+            });
+        }
+
+        const stage2Nodes = [
+            document.getElementById('s2-node-aar'),
+            document.getElementById('s2-node-kit'),
+            document.getElementById('s2-node-cmd')
+        ];
+        const stage3Nodes = [
+            document.getElementById('s3-node-rep'),
+            document.getElementById('s3-node-mc'),
+            document.getElementById('s3-node-rec'),
+            document.getElementById('s3-node-con')
+        ];
+
+        const INTRO_DELAY_MS = 5000;
+        let pageStartTime = performance.now();
+        let introCompleted = false;
+
+        let targetProgress = 0;
+        let currentProgress = 0;
+        let animTime = 0;
+        let isHeroVisible = true;
+        let stage3SnakeBurst = 0;
+        let wasStage3 = false;
+
+        const snakes = [
+            { angle: 0, speed: 0.042, length: 2.3, radiusMult: 1.12, width: 4.2, color: '#38bdf8', headColor: '#ffffff', phase: 0 },
+            { angle: Math.PI, speed: 0.042, length: 2.3, radiusMult: 1.12, width: 4.2, color: '#fbbf24', headColor: '#fef08a', phase: Math.PI },
+            { angle: Math.PI * 0.5, speed: -0.032, length: 1.8, radiusMult: 1.32, width: 2.8, color: '#0284c7', headColor: '#bae6fd', phase: 1.4 },
+            { angle: Math.PI * 1.5, speed: -0.032, length: 1.8, radiusMult: 1.32, width: 2.8, color: '#f59e0b', headColor: '#fde68a', phase: 3.1 }
+        ];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function skipIntroDelay() {
+            introCompleted = true;
+            introTimerPill.classList.add('hidden');
+            if (window.scrollY < 40) {
+                window.scrollTo({ top: window.innerHeight * 0.85, behavior: 'smooth' });
+            }
+        }
+
+        function updateScrollTarget() {
+            const rect = scrollTrack.getBoundingClientRect();
+            const maxScroll = rect.height - window.innerHeight;
+            isHeroVisible = rect.bottom > 0;
+
+            if (maxScroll <= 0) return;
+            targetProgress = Math.min(Math.max(-rect.top / maxScroll, 0), 1);
+
+            if (targetProgress > 0.03 && !introCompleted) {
+                introCompleted = true;
+                introTimerPill.classList.add('hidden');
+            }
+        }
+        window.addEventListener('scroll', updateScrollTarget, { passive: true });
+
+        function drawConcentricFloorRipples(cx, floorY, baseRx, expansion) {
+            const ringCount = 6;
+            ctx.save();
+            for (let i = 0; i < ringCount; i++) {
+                const waveOffset = ((animTime * 0.35 + i / ringCount) % 1);
+                const rx = baseRx * (0.65 + waveOffset * 2.1 + expansion * 0.45);
+                const ry = rx * 0.24;
+                const alpha = (1 - waveOffset) * 0.38;
+
+                ctx.beginPath();
+                ctx.ellipse(cx, floorY, rx, ry, 0, 0, Math.PI * 2);
+                ctx.strokeStyle = i % 2 === 0
+                    ? `rgba(56, 189, 248, ${alpha.toFixed(3)})`
+                    : `rgba(251, 191, 36, ${(alpha * 0.75).toFixed(3)})`;
+                ctx.lineWidth = 2.0 - waveOffset * 1.1;
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function drawSnakeOrbit(cx, cy, baseRadius, intensity, alphaScale = 1.0, slitherAmp = 7) {
+            if (intensity <= 0.02 || alphaScale <= 0.01) return;
+
+            ctx.save();
+            ctx.lineCap = 'round';
+
+            for (let s = 0; s < snakes.length; s++) {
+                const sn = snakes[s];
+                sn.angle += sn.speed * (0.75 + intensity * 0.85);
+
+                const segments = 28;
+                const orbitR = baseRadius * sn.radiusMult;
+
+                for (let i = 0; i < segments; i++) {
+                    const t1 = i / segments;
+                    const t2 = (i + 1) / segments;
+                    const a1 = sn.angle - sn.length * (1 - t1);
+                    const a2 = sn.angle - sn.length * (1 - t2);
+
+                    const slither1 = Math.sin(a1 * 4 + animTime * 3.2 + sn.phase) * slitherAmp * intensity;
+                    const slither2 = Math.sin(a2 * 4 + animTime * 3.2 + sn.phase) * slitherAmp * intensity;
+
+                    const r1 = orbitR + slither1;
+                    const r2 = orbitR + slither2;
+
+                    const x1 = cx + Math.cos(a1) * r1;
+                    const y1 = cy + Math.sin(a1) * r1 * 0.94;
+                    const x2 = cx + Math.cos(a2) * r2;
+                    const y2 = cy + Math.sin(a2) * r2 * 0.94;
+
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1);
+                    ctx.lineTo(x2, y2);
+                    ctx.strokeStyle = sn.color;
+                    ctx.globalAlpha = Math.pow(t1, 1.6) * 0.9 * intensity * alphaScale;
+                    ctx.lineWidth = Math.max(0.8, (sn.width * (baseRadius / 110)) * t1);
+                    ctx.stroke();
+                }
+
+                const headSlither = Math.sin(sn.angle * 4 + animTime * 3.2 + sn.phase) * slitherAmp * intensity;
+                const hx = cx + Math.cos(sn.angle) * (orbitR + headSlither);
+                const hy = cy + Math.sin(sn.angle) * (orbitR + headSlither) * 0.94;
+
+                ctx.globalAlpha = intensity * alphaScale;
+                ctx.fillStyle = sn.headColor;
+                ctx.beginPath();
+                ctx.arc(hx, hy, Math.max(1.5, sn.width * (baseRadius / 110) * 1.15), 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.restore();
+        }
+
+        function animateChoreography(nowMs) {
+            requestAnimationFrame(animateChoreography);
+
+            animTime += 0.025;
+            const elapsed = (nowMs || performance.now()) - pageStartTime;
+
+            if (!introCompleted) {
+                const remainingSec = Math.max(0, Math.ceil((INTRO_DELAY_MS - elapsed) / 1000));
+                if (elapsed >= INTRO_DELAY_MS) {
+                    introCompleted = true;
+                    introTimerPill.classList.add('hidden');
+                } else {
+                    introTimerText.textContent = `Orbiting BJMP Seal (${remainingSec}s)...`;
+                }
+            }
+
+            currentProgress += (targetProgress - currentProgress) * 0.085;
+
+            const isStage1 = currentProgress < 0.22;
+            const isStage2 = currentProgress >= 0.22 && currentProgress < 0.58;
+            const isStage3 = currentProgress >= 0.58;
+
+            if (!isStage2 && activeDrawerKey === 'cmd') {
+                closeAllInlineDrawers();
+            }
+            if (!isStage3 && (activeDrawerKey === 'rep' || activeDrawerKey === 'mc' || activeDrawerKey === 'rec')) {
+                closeAllInlineDrawers();
+            }
+
+            if (isStage3 && !wasStage3) {
+                stage3SnakeBurst = 1.0;
+            }
+            wasStage3 = isStage3;
+            if (stage3SnakeBurst > 0) {
+                stage3SnakeBurst = Math.max(0, stage3SnakeBurst - 0.006);
+            }
+
+            document.getElementById('dot-0').classList.toggle('active', isStage1);
+            document.getElementById('dot-1').classList.toggle('active', isStage2);
+            document.getElementById('dot-2').classList.toggle('active', isStage3);
+
+            const morphT = Math.min(1, Math.max(0, (currentProgress - 0.50) / 0.18));
+            const pulse = 1 + Math.sin(currentProgress * Math.PI * 2) * 0.05;
+
+            logoBjmp.style.opacity = (1 - morphT).toFixed(3);
+            logoBjmp.style.transform = `scale(${((1 - morphT * 0.24) * pulse).toFixed(3)})`;
+
+            logoRcs.style.opacity = morphT.toFixed(3);
+            logoRcs.style.transform = `scale(${((0.76 + morphT * 0.24) * pulse).toFixed(3)})`;
+
+            stage2Nodes.forEach(node => node.classList.toggle('active', isStage2));
+            stage3Nodes.forEach(node => node.classList.toggle('active', isStage3));
+
+            if (isStage3) {
+                stageCaption.textContent = 'Regional Chaplaincy Section Seal Active — Click Submitted Reports, Memorandum Circular, or Personnel Records to view tables.';
+                scrollCueText.innerHTML = '<i class="fa-solid fa-angles-up"></i> RCS Seal Active • Scroll up to return to BJMP Seal';
+            } else if (isStage2) {
+                stageCaption.textContent = 'Click Chaplaincy Command Modules to open the portals table right beside it, or keep scrolling for RCS Seal.';
+                scrollCueText.innerHTML = '<i class="fa-solid fa-angles-down"></i> Scroll down to morph into RCS Seal';
+            } else {
+                stageCaption.textContent = introCompleted
+                    ? 'BJMP Seal Ready — Scroll down to reveal Command Modules and Chaplaincy Updates.'
+                    : 'Initializing Regional Command Seal... Watch the energy serpent orbit the BJMP Emblem.';
+                scrollCueText.innerHTML = '<i class="fa-solid fa-angles-down"></i> Scroll down to reveal Command Options';
+            }
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (isHeroVisible) {
+                const rect = emblemHub.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                const baseRadius = rect.width * 0.48;
+
+                const glowGrad = ctx.createRadialGradient(cx, cy, baseRadius * 0.2, cx, cy, baseRadius * 2.1);
+                glowGrad.addColorStop(0, isStage3 ? 'rgba(251, 191, 36, 0.22)' : 'rgba(56, 189, 248, 0.24)');
+                glowGrad.addColorStop(0.55, 'rgba(2, 132, 199, 0.10)');
+                glowGrad.addColorStop(1, 'rgba(5, 10, 24, 0)');
+                ctx.fillStyle = glowGrad;
+                ctx.beginPath();
+                ctx.arc(cx, cy, baseRadius * 2.1, 0, Math.PI * 2);
+                ctx.fill();
+
+                const floorY = cy + rect.height * 0.46;
+                drawConcentricFloorRipples(cx, floorY, baseRadius * 1.15, currentProgress);
+
+                let snakeIntensity = 0.38;
+                if (isStage1) {
+                    snakeIntensity = 1.0;
+                } else if (isStage3) {
+                    snakeIntensity = Math.max(0.65, stage3SnakeBurst);
+                }
+
+                drawSnakeOrbit(cx, cy, baseRadius, snakeIntensity, 1.0, 7);
+            } else if (headerBrandImg) {
+                // Once scrolled past the hero into the 2nd layer, return the vortex orbit to the top-left header logo
+                const hRect = headerBrandImg.getBoundingClientRect();
+                if (hRect.width > 0) {
+                    const hcx = hRect.left + hRect.width / 2;
+                    const hcy = hRect.top + hRect.height / 2;
+                    const hRadius = hRect.width * 0.54;
+                    drawSnakeOrbit(hcx, hcy, hRadius, 0.9, 0.92, 2.2);
+                }
+            }
+        }
+
+        updateScrollTarget();
+        requestAnimationFrame(animateChoreography);
+
+        /* =========================================================
+           2. MEMORANDUM CIRCULARS TABLES (IN-PLACE + ALWAYS-VISIBLE BOARD)
+           ========================================================= */
+        let cachedMcRecords = [];
+
+        function renderMcPartialTable(filterTerm = '') {
+            const tbody = document.getElementById('mc-partial-table-body');
+            if (!tbody) return;
+            const q = filterTerm.toLowerCase();
+
+            const filtered = cachedMcRecords.filter(mc =>
+                (mc.doc_no || '').toLowerCase().includes(q) ||
+                (mc.subject || '').toLowerCase().includes(q) ||
+                String(mc.year || '').includes(q) ||
+                (mc.date_issued || '').toLowerCase().includes(q)
+            ).slice(0, 10);
+
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 1.5rem; color: #64748b;">No matching Memorandum Circular records found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(mc => `
+                <tr>
+                    <td style="font-weight: 800; color: #b45309; white-space: nowrap;">${mc.doc_no || 'N/A'}</td>
+                    <td style="white-space: nowrap;">${mc.date_issued || 'N/A'}</td>
+                    <td><span class="card-tag" style="margin: 0; background: #fef3c7; color: #b45309;">${mc.year || ''}</span></td>
+                    <td style="font-weight: 600; color: #0f294a;">${mc.subject || 'N/A'}</td>
+                    <td>
+                        <a href="${mc.file_url}" target="_blank" rel="noopener noreferrer" class="btn-primary-gradient" style="padding: 0.35rem 0.9rem; font-size: 0.75rem; white-space: nowrap;">
+                            View PDF <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderInlineMcTable(filterTerm = '') {
+            const tbody = document.getElementById('inline-mc-table-body');
+            if (!tbody) return;
+            const q = filterTerm.toLowerCase();
+
+            const filtered = cachedMcRecords.filter(mc =>
+                (mc.doc_no || '').toLowerCase().includes(q) ||
+                (mc.subject || '').toLowerCase().includes(q) ||
+                String(mc.year || '').includes(q)
+            ).slice(0, 6);
+
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #94a3b8; padding: 0.75rem;">No Memorandum Circulars found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(mc => `
+                <tr>
+                    <td style="font-weight: 700; color: #fbbf24; white-space: nowrap;">${mc.doc_no || 'N/A'}</td>
+                    <td style="font-size: 0.72rem;">${mc.year || ''}</td>
+                    <td style="max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${(mc.subject || '').replace(/"/g, '&quot;')}">${mc.subject || 'N/A'}</td>
+                    <td style="text-align: right;">
+                        <a href="${mc.file_url}" target="_blank" rel="noopener noreferrer" class="inline-table-btn">View</a>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        document.getElementById('inline-mc-search')?.addEventListener('input', (e) => {
+            renderInlineMcTable(e.target.value.trim());
+        });
+
+        function openMcPartialTable(event) {
+            if (event) event.preventDefault();
+            const container = document.getElementById('mc-partial-table-container');
+            const section = document.getElementById('memorandum-circular');
+
+            if (container) {
+                container.classList.add('highlighted');
+                setTimeout(() => container.classList.remove('highlighted'), 1800);
+            }
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        document.getElementById('mc-partial-search')?.addEventListener('input', (e) => {
+            renderMcPartialTable(e.target.value.trim());
+        });
+
+        /* =========================================================
+           3. SUPABASE AUTH, ADMIN PERSONNEL RECORDS & IN-PLACE TABLES
+           ========================================================= */
+        const SUPABASE_URL = 'https://ibdeplhebknhyidqywns.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        let cachedPersonnelAar = [];
+        let cachedPersonnelSc = [];
+
+        function isUserLoggedIn() {
+            return sessionStorage.getItem('isLoggedIn') === 'true' && Boolean(sessionStorage.getItem('userId'));
+        }
+
+        function isAdminAccount() {
+            const uname = (sessionStorage.getItem('username') || '').trim().toLowerCase();
+            const role = (sessionStorage.getItem('role') || sessionStorage.getItem('userRole') || '').trim().toLowerCase();
+            return uname === 'admin' || role === 'admin';
+        }
+
+        function requireAuth(event, targetPage) {
+            if (!isUserLoggedIn()) {
+                event.preventDefault();
+                window.location.href = `login.html?redirect=${encodeURIComponent(targetPage)}`;
+                return false;
+            }
+            return true;
+        }
+
+        function logoutUser() {
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        }
+
+        function initUserSessionUI() {
+            if (!isUserLoggedIn()) return;
+
+            const username = sessionStorage.getItem('username') || 'User';
+            const userId = sessionStorage.getItem('userId');
+            const adminMode = isAdminAccount();
+
+            document.getElementById('desktop-auth-area').innerHTML = `
+                <span style="color: #0369a1; background: #e0f2fe; border: 1px solid #bae6fd; padding: 0.38rem 0.9rem; border-radius: 9999px; font-size: 0.82rem; font-weight: 700;">
+                    <i class="fa-solid fa-user-check"></i> ${username}
+                </span>
+                <button type="button" onclick="logoutUser()" class="btn-primary-gradient">Logout</button>
+            `;
+
+            document.getElementById('mobile-auth-area').innerHTML = `
+                <div style="text-align: center; color: #0369a1; font-weight: 700; margin-bottom: 0.5rem;">Signed in as ${username}</div>
+                <button type="button" onclick="logoutUser()" class="btn-primary-gradient" style="width: 100%; justify-content: center;">Logout</button>
+            `;
+
+            document.getElementById('nav-personnel-records').style.display = 'inline-block';
+            document.getElementById('mobile-personnel-records').style.display = 'block';
+            document.getElementById('personnel-records').style.display = 'block';
+            document.getElementById('personal-username-label').textContent = username;
+            document.getElementById('inline-rec-user-label').textContent = adminMode ? `${username} • All Users` : username;
+
+            if (adminMode) {
+                document.getElementById('personnel-db-tag').innerHTML = '<i class="fa-solid fa-shield-halved"></i> Regional Admin Master Database';
+                document.getElementById('personnel-section-subtitle').textContent = 'Displaying all After Activity Reports and Single Carpeta submissions across all registered personnel accounts.';
+            }
+
+            const inlineRecFooter = document.getElementById('inline-rec-footer');
+            if (inlineRecFooter) {
+                inlineRecFooter.innerHTML = `
+                    <button type="button" onclick="exportPersonalAarCsv()" class="inline-table-btn" style="background: linear-gradient(135deg, #059669, #047857);">
+                        <i class="fa-solid fa-file-csv"></i> Export CSV
+                    </button>
+                    <a href="#personnel-records" onclick="closeAllInlineDrawers()" class="inline-table-btn">
+                        Full Table ↓
+                    </a>
+                `;
+            }
+
+            loadPersonnelDatabase(userId, username, adminMode);
+        }
+
+        function renderInlinePersonnelRecordsTable() {
+            const tbody = document.getElementById('inline-rec-table-body');
+            if (!tbody) return;
+
+            const combined = [
+                ...cachedPersonnelAar.map(r => ({
+                    date: r.activity_date || 'N/A',
+                    unit: r.jail_unit || 'N/A',
+                    category: `${r.fullname_rank || r.submitted_by || 'Personnel'} • ${r.activity_type || 'AAR'}`,
+                    fileUrl: r.file_url || ''
+                })),
+                ...cachedPersonnelSc.map(s => ({
+                    date: s.date_submitted || 'N/A',
+                    unit: s.jail_unit || 'N/A',
+                    category: `${s.submitted_by || 'Unit'} • Single Carpeta (${s.encoded_this_week || 0})`,
+                    fileUrl: ''
+                }))
+            ].slice(0, 8);
+
+            if (!combined.length) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #94a3b8; padding: 0.85rem;">No Personnel AAR or Single Carpeta records found yet.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = combined.map(item => `
+                <tr>
+                    <td style="white-space: nowrap; font-size: 0.72rem;">${item.date}</td>
+                    <td style="font-weight: 700; color: #ffffff;">${item.unit}</td>
+                    <td>${item.category}</td>
+                    <td style="text-align: right;">
+                        ${item.fileUrl
+                            ? `<a href="${item.fileUrl}" target="_blank" class="inline-table-btn">View</a>`
+                            : `<span style="color: #34d399; font-size: 0.7rem; font-weight: 700;">Recorded</span>`}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderPersonnelTables(filterTerm = '') {
+            const q = filterTerm.toLowerCase();
+            const aarBody = document.getElementById('personal-aar-body');
+            const scBody = document.getElementById('personal-sc-body');
+
+            const filteredAar = cachedPersonnelAar.filter(r =>
+                (r.jail_unit || '').toLowerCase().includes(q) ||
+                (r.fullname_rank || '').toLowerCase().includes(q) ||
+                (r.submitted_by || '').toLowerCase().includes(q) ||
+                (r.activity_type || '').toLowerCase().includes(q) ||
+                (r.sender_name || '').toLowerCase().includes(q) ||
+                (r.activity_date || '').includes(q)
+            );
+
+            if (!filteredAar.length) {
+                aarBody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 1.5rem; color: #64748b;">No After Activity Reports found.</td></tr>`;
+            } else {
+                aarBody.innerHTML = filteredAar.map(r => `
+                    <tr>
+                        <td>${r.activity_date || 'N/A'}</td>
+                        <td style="font-weight: 700; color: #0284c7;">${r.jail_unit || 'N/A'}</td>
+                        <td>${r.fullname_rank || 'N/A'}</td>
+                        <td>${r.activity_type || 'N/A'}</td>
+                        <td>
+                            ${r.sender_name || 'N/A'}
+                            ${r.submitted_by ? `<div style="font-size: 0.72rem; color: #64748b;">Account: ${r.submitted_by}</div>` : ''}
+                        </td>
+                        <td>${r.file_url ? `<a href="${r.file_url}" target="_blank" class="btn-primary-gradient" style="padding: 0.32rem 0.85rem; font-size: 0.75rem;">View</a>` : 'None'}</td>
+                    </tr>
+                `).join('');
+            }
+
+            const filteredSc = cachedPersonnelSc.filter(s =>
+                (s.jail_unit || '').toLowerCase().includes(q) ||
+                (s.submitted_by || '').toLowerCase().includes(q) ||
+                (s.weekly_covered || '').toLowerCase().includes(q) ||
+                (s.date_submitted || '').includes(q)
+            );
+
+            if (!filteredSc.length) {
+                scBody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 1.5rem; color: #64748b;">No Single Carpeta records found.</td></tr>`;
+            } else {
+                scBody.innerHTML = filteredSc.map(s => `
+                    <tr>
+                        <td>${s.date_submitted || 'N/A'}</td>
+                        <td style="font-weight: 700; color: #0284c7;">
+                            ${s.jail_unit}
+                            ${s.submitted_by ? `<div style="font-size: 0.72rem; color: #64748b; font-weight: 500;">Account: ${s.submitted_by}</div>` : ''}
+                        </td>
+                        <td>${s.weekly_covered}</td>
+                        <td>${s.jail_population}</td>
+                        <td>${s.encoded_this_week}</td>
+                        <td style="color: #dc2626; font-weight: 800;">${s.remaining_pdl}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        async function loadPersonnelDatabase(userId, username, adminMode) {
+            try {
+                let aarQuery = supabaseClient.from('aar_submissions').select('*').order('created_at', { ascending: false });
+                let scQuery = supabaseClient.from('single_carpeta_submissions').select('*').order('created_at', { ascending: false });
+
+                if (!adminMode) {
+                    const filterParts = [];
+                    if (userId) filterParts.push(`user_id.eq.${userId}`);
+                    if (username) filterParts.push(`submitted_by.eq."${username}"`);
+                    const orFilter = filterParts.join(',');
+                    aarQuery = aarQuery.or(orFilter);
+                    scQuery = scQuery.or(orFilter);
+                }
+
+                const [aarRes, scRes] = await Promise.all([aarQuery, scQuery]);
+                cachedPersonnelAar = aarRes.data || [];
+                cachedPersonnelSc = scRes.data || [];
+                renderPersonnelTables();
+                renderInlinePersonnelRecordsTable();
+            } catch (err) {
+                console.error('Personnel DB error:', err);
+            }
+        }
+
+        // Populate Stage 3 In-Place "Submitted Reports" Table Drawer
+        (async () => {
+            const inlineRepBody = document.getElementById('inline-rep-table-body');
+            if (!inlineRepBody) return;
+            try {
+                const { data, error } = await supabaseClient
+                    .from('aar_submissions')
+                    .select('activity_date, jail_unit, activity_type, file_url')
+                    .order('created_at', { ascending: false })
+                    .limit(6);
+
+                if (error || !data || !data.length) {
+                    inlineRepBody.innerHTML = `
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: #94a3b8; padding: 0.75rem;">
+                                No recent public AAR submissions yet. Use the buttons below to submit.
+                            </td>
+                        </tr>`;
+                    return;
+                }
+
+                inlineRepBody.innerHTML = data.map(r => `
+                    <tr>
+                        <td style="white-space: nowrap; font-size: 0.72rem;">${r.activity_date || 'N/A'}</td>
+                        <td style="font-weight: 700; color: #ffffff;">${r.jail_unit || 'N/A'}</td>
+                        <td>${r.activity_type || 'Values Focus'}</td>
+                        <td style="text-align: right;">
+                            ${r.file_url
+                                ? `<a href="${r.file_url}" target="_blank" class="inline-table-btn">View</a>`
+                                : `<span style="color: #64748b; font-size: 0.7rem;">Filed</span>`}
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (err) {
+                console.error('Inline reports error:', err);
+            }
+        })();
+
+        document.getElementById('personal-search-input')?.addEventListener('input', (e) => {
+            renderPersonnelTables(e.target.value.trim());
+        });
+
+        function exportPersonalAarCsv() {
+            if (!cachedPersonnelAar.length) {
+                alert('No AAR records available to export.');
+                return;
+            }
+            const headers = ['Date Conducted', 'Jail Unit', 'Rank & Full Name', 'Values Focus', 'Subject', 'Submitted By', 'Attachment URL'];
+            const rows = cachedPersonnelAar.map(r => [
+                r.activity_date || '',
+                `"${(r.jail_unit || '').replace(/"/g, '""')}"`,
+                `"${(r.fullname_rank || '').replace(/"/g, '""')}"`,
+                `"${(r.activity_type || '').replace(/"/g, '""')}"`,
+                `"${(r.sender_name || '').replace(/"/g, '""')}"`,
+                `"${(r.submitted_by || '').replace(/"/g, '""')}"`,
+                r.file_url || ''
+            ].join(','));
+            const csv = [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `BJMP_RCS_Personnel_AAR_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        initUserSessionUI();
+
+        // Load Latest Memorandum Circulars into Always-Visible Table & Stage 3 Drawer
+        (async () => {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('memorandum_circulars')
+                    .select('*')
+                    .order('created_at', { ascending: false })
+                    .limit(15);
+
+                if (error || !data || !data.length) {
+                    renderMcPartialTable();
+                    renderInlineMcTable();
+                    return;
+                }
+
+                cachedMcRecords = data;
+                renderMcPartialTable();
+                renderInlineMcTable();
+            } catch (err) {
+                console.error('Feed load error:', err);
+            }
+        })();
+
+        // Mobile Menu & Live Clock
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('active'));
+        }
+
+        function updateHeroClock() {
+            const el = document.getElementById('hero-live-clock');
+            if (!el) return;
+            const now = new Date();
+            el.textContent = now.toLocaleString('en-US', {
+                month: 'short', day: 'numeric', year: 'numeric',
+                hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+            }) + ' PST';
+        }
+        updateHeroClock();
+        setInterval(updateHeroClock, 1000);
+
+        // Contact Form -> aniwernm12347@gmail.com
+        const contactForm = document.getElementById('rcs-contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const submitBtn = document.getElementById('contact-submit-btn');
+                const statusBox = document.getElementById('contact-status-msg');
+                const senderName = document.getElementById('contact-name').value.trim();
+                const senderEmail = document.getElementById('contact-email').value.trim();
+                const messageText = document.getElementById('contact-message').value.trim();
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending Email...';
+                statusBox.style.display = 'none';
+
+                try {
+                    const response = await fetch('https://formsubmit.co/ajax/aniwernm12347@gmail.com', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            _subject: `BJMP RCS Inquiry from ${senderName}`,
+                            _replyto: senderEmail,
+                            _template: 'table',
+                            _captcha: 'false',
+                            Sender_Name_and_Unit: senderName,
+                            Reply_Email: senderEmail,
+                            Message: messageText
+                        })
+                    });
+
+                    const result = await response.json();
+                    if (response.ok && (result.success === 'true' || result.success === true)) {
+                        statusBox.style.display = 'block';
+                        statusBox.style.background = '#dcfce7';
+                        statusBox.style.border = '1px solid #86efac';
+                        statusBox.style.color = '#047857';
+                        statusBox.innerHTML = '<i class="fa-solid fa-circle-check"></i> Message sent successfully!';
+                        contactForm.reset();
+                    } else {
+                        throw new Error(result.message || 'Unable to send email.');
+                    }
+                } catch (err) {
+                    statusBox.style.display = 'block';
+                    statusBox.style.background = '#fee2e2';
+                    statusBox.style.border = '1px solid #fca5a5';
+                    statusBox.style.color = '#b91c1c';
+                    statusBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Failed to send: ${err.message}`;
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
