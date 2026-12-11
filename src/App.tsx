@@ -214,6 +214,13 @@ export default function App() {
             >
               Memorandum Circulars
             </button>
+            <a
+              href="/bjmprcs-standalone.html"
+              download="index.html"
+              className="text-[#E6C782] hover:text-white font-semibold transition-colors whitespace-nowrap"
+            >
+              Download VS Code HTML
+            </a>
           </div>
         </div>
       </footer>
